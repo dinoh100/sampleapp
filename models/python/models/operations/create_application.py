@@ -1,0 +1,57 @@
+from datetime import date
+from typing import Optional, List
+from models.entities.applications import Application, ApplicationData
+
+
+def create_application(
+    applicant_name: str,
+    applicant_email: str,
+    job_title: str,
+    company_name: str,
+    applicant_phone: Optional[str] = None,
+    linkedin_url: Optional[str] = None,
+    github_url: Optional[str] = None,
+    portfolio_url: Optional[str] = None,
+    resume_url: Optional[str] = None,
+    cover_letter: Optional[str] = None,
+    location: Optional[str] = None,
+    remote_preferred: Optional[bool] = None,
+    highest_education: Optional[str] = None,
+    skills: Optional[List[str]] = None,
+    job_posting_id: Optional[str] = None,
+    job_id: Optional[str] = None,
+    department: Optional[str] = None,
+    source: Optional[str] = None,
+    years_of_experience: Optional[float] = None,
+    desired_salary: Optional[float] = None,
+    available_start_date: Optional[date] = None,
+    work_authorization: Optional[str] = None,
+    notes: Optional[str] = None,
+) -> Application:
+    data = ApplicationData(
+        applicant_name=applicant_name,
+        applicant_email=applicant_email,
+        applicant_phone=applicant_phone,
+        linkedin_url=linkedin_url,
+        github_url=github_url,
+        portfolio_url=portfolio_url,
+        resume_url=resume_url,
+        cover_letter=cover_letter,
+        location=location,
+        remote_preferred=remote_preferred,
+        highest_education=highest_education,
+        skills=skills or [],
+        job_posting_id=job_posting_id,
+        job_title=job_title,
+        company_name=company_name,
+        department=department,
+        status="submitted",
+        applied_date=date.today(),
+        source=source,
+        years_of_experience=years_of_experience,
+        desired_salary=desired_salary,
+        available_start_date=available_start_date,
+        work_authorization=work_authorization,
+        notes=notes,
+    )
+    return Application.create(data)
